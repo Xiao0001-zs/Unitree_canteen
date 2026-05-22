@@ -1,0 +1,16 @@
+[Unit]
+Description=R1 Showroom Greeting Service (Left+F3)
+After=network.target
+
+[Service]
+Type=simple
+User=unitree
+WorkingDirectory=/home/unitree
+ExecStart=/usr/local/bin/r1_showroom eth10
+Restart=always
+RestartSec=3
+StandardOutput=append:/home/unitree/r1_showroom.log
+StandardError=append:/home/unitree/r1_showroom.log
+
+[Install]
+WantedBy=multi-user.target
